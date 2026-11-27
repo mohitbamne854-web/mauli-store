@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mauli - Fresh Fruits & Vegetables Online</title>
+  <style>
+    :root {
+      --primary: #059669;
+      --primary-dark: #065f46;
+      --primary-light: #ecfdf5;
+      --bg: #f6f8fa;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --white: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 90px; }
+    .ticker { background: var(--primary-dark); color: var(--white); text-align: center; font-size: 12px; padding: 7px 12px; font-weight: 600; }
+    header { background: var(--white); box-shadow: 0 1px 4px rgba(0,0,0,0.06); position: sticky; top: 0; z-index: 40; }
+    .header-inner { max-width: 920px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo-box { width: 40px; height: 40px; border-radius: 12px; background: var(--primary); color: var(--white); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; }
+    .brand h1 { font-size: 20px; font-weight: 800; color: var(--primary-dark); line-height: 1.1; }
+    .brand p { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .search-box { flex: 1; max-width: 300px; }
+    .search-box input { width: 100%; background: #f3f4f6; border: 1px solid transparent; padding: 9px 14px; border-radius: 12px; font-size: 13px; outline: none; }
+    .search-box input:focus { border-color: var(--primary); background: var(--white); }
+    .mobile-search { display: none; padding: 0 16px 12px; }
+    .mobile-search input { width: 100%; background: #f3f4f6; border: 1px solid transparent; padding: 9px 14px; border-radius: 12px; font-size: 13px; outline: none; }
+    .cart-trigger { background: var(--primary-light); color: var(--primary-dark); border: 1px solid #a7f3d0; padding: 8px 14px; border-radius: 12px; font-weight: 700; font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+    .badge { background: var(--primary); color: var(--white); font-size: 12px; padding: 2px 8px; border-radius: 999px; }
+    main { max-width: 920px; margin: 0 auto; padding: 16px; }
+    .live-banner { display: none; background: #fffbeb; border: 1px solid #fcd34d; border-radius: 14px; padding: 12px 16px; margin-bottom: 16px; justify-content: space-between; align-items: center; }
+    .live-banner span { font-size: 11px; font-weight: 800; color: #b45309; text-transform: uppercase; }
+    .live-banner p { font-size: 14px; font-weight: 700; margin-top: 2px; }
+    .hero { background: linear-gradient(135deg, #065f46, #059669, #65a30d); color: var(--white); border-radius: 18px; padding: 22px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .hero-tag { background: rgba(255,255,255,0.2); font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; display: inline-block; }
+    .hero h2 { font-size: 24px; font-weight: 800; margin-top: 8px; line-height: 1.25; }
+    .hero p { font-size: 13px; opacity: 0.92; margin-top: 6px; }
+    .hero-emoji { font-size: 54px; }
+    .section-title { font-size: 16px; font-weight: 800; margin-bottom: 10px; }
+    .cats { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 16px; }
+    .cat-btn { background: var(--white); color: var(--text); border: 1px solid var(--border); padding: 9px 16px; border-radius: 12px; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .cat-btn.active { background: var(--primary); color: var(--white); border-color: var(--primary); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 14px; }
+    .card { background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 1px 3px rgba(0,0,0,0.03); }
+    .tag { font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 999px; display: inline-block; width: fit-content; }
+    .tag-veg { background: #ecfdf5; color: #047857; }
+    .tag-fruit { background: #fff7ed; color: #c2410c; }
+    .prod-icon { font-size: 48px; text-align: center; margin: 12px 0; }
+    .prod-name { font-size: 14px; font-weight: 700; line-height: 1.3; }
+    .prod-unit { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .card-footer { margin-top: 12px; padding-top: 10px; border-top: 1px solid #f3f4f6; display: flex; align-items: center; justify-content: space-between; }
+    .price { font-size: 16px; font-weight: 800; }
+    .add-btn { background: var(--primary-light); color: var(--primary-dark); border: 1px solid var(--primary); padding: 6px 14px; border-radius: 9px; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .add-btn:hover { background: var(--primary); color: var(--white); }
+    .qty-box { display: flex; align-items: center; background: var(--primary); color: var(--white); border-radius: 9px; overflow: hidden; }
+    .qty-box button { background: transparent; border: none; color: var(--white); padding: 6px 10px; font-weight: 800; cursor: pointer; }
+    .qty-box span { font-size: 12px; font-weight: 800; padding: 0 6px; }
+    footer { margin-top: 36px; background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 13px; color: var(--muted); }
+    footer h4 { font-size: 17px; font-weight: 800; color: var(--primary-dark); margin-bottom: 4px; }
+    .float-cart { display: none; position: fixed; bottom: 14px; left: 14px; right: 14px; max-width: 890px; margin: 0 auto; background: var(--primary-dark); color: var(--white); padding: 14px 18px; border-radius: 16px; justify-content: space-between; align-items: center; box-shadow: 0 10px 25px rgba(0,0,0,0.2); z-index: 45; }
+    .float-cart button { background: var(--white); color: var(--primary-dark); border: none; padding: 10px 16px; border-radius: 11px; font-weight: 800; font-size: 13px; cursor: pointer; }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 60; align-items: center; justify-content: center; padding: 16px; }
+    .modal-box { background: var(--white); width: 100%; max-width: 440px; border-radius: 20px; padding: 20px; max-height: 90vh; overflow-y: auto; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 12px; }
+    .close-btn { background: none; border: none; font-size: 20px; cursor: pointer; color: var(--muted); }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; background: #f9fafb; padding: 10px 12px; border-radius: 11px; margin-bottom: 8px; font-size: 13px; }
+    .warn { display: none; background: #fef2f2; color: #dc2626; font-size: 12px; font-weight: 600; padding: 10px; border-radius: 10px; margin-bottom: 10px; }
+    .total-row { background: #f3f4f6; padding: 12px; border-radius: 12px; display: flex; justify-content: space-between; font-weight: 800; margin-bottom: 12px; }
+    .form-group input, .form-group textarea, .form-group select { width: 100%; border: 1px solid #d1d5db; border-radius: 11px; padding: 10px 12px; font-size: 13px; margin-bottom: 9px; outline: none; }
+    .submit-btn { width: 100%; background: var(--primary); color: var(--white); border: none; padding: 12px; border-radius: 12px; font-weight: 800; font-size: 14px; cursor: pointer; margin-top: 4px; }
+    .copy-btn { width: 100%; background: #16a34a; color: var(--white); border: none; padding: 10px; border-radius: 12px; font-weight: 700; font-size: 13px; cursor: pointer; margin-top: 8px; }
+    @media (max-width: 600px) {
+      .search-box { display: none; }
+      .mobile-search { display: block; }
+      .hero h2 { font-size: 20px; }
+      .hero-emoji { font-size: 42px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ticker">🌿 ताज़े फल और सब्जियां सीधे घर तक • मिनिमम ऑर्डर ₹149* • 1 दिन में आसान रिटर्न</div>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="logo-box">M</div>
+        <div>
+          <h1>MAULI</h1>
+          <p>Fresh Fruits & Vegetables</p>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <input type="text" id="searchInput" oninput="renderProducts()" placeholder="🔍 सब्जी या फल खोजें (जैसे टमाटर, आम)..." />
+      </div>
+
+      <button class="cart-trigger" onclick="openCartModal()">
+        <span>🛒 कार्ट</span>
+        <span class="badge" id="headerCartBadge">0</span>
+      </button>
+    </div>
+    <div class="mobile-search">
+      <input type="text" id="mobileSearchInput" oninput="renderProducts()" placeholder="🔍 ताज़ी सब्जी या फल खोजें..." />
+    </div>
+  </header>
+
+  <main>
+    <div class="live-banner" id="liveOrderBanner">
+      <div>
+        <span>📦 आपका सक्रिय ऑर्डर</span>
+        <p id="liveOrderStatus">ऑर्डर प्राप्त हुआ (पैकिंग शुरू)</p>
+      </div>
+      <strong>🟢 LIVE</strong>
+    </div>
+
+    <div class="hero">
+      <div>
+        <span class="hero-tag">100% ताज़ा और शुद्ध</span>
+        <h2>रोज़ की ताज़ी सब्जियां और मीठे फल</h2>
+        <p>घर बैठे ऑर्डर करें और तेज़ होम डिलीवरी पाएं।</p>
+      </div>
+      <div class="hero-emoji">🥦🍎</div>
+    </div>
+
+    <div class="section-title">कैटेगरी चुनें</div>
+    <div class="cats">
+      <button class="cat-btn active" id="cat-All" onclick="setCategory('All')">सभी आइटम्स (All)</button>
+      <button class="cat-btn" id="cat-Vegetables" onclick="setCategory('Vegetables')">🥬 सब्जियां (Vegetables)</button>
+      <button class="cat-btn" id="cat-Fruits" onclick="setCategory('Fruits')">🥭 फल (Fruits)</button>
+    </div>
+
+    <div class="grid" id="productGrid"></div>
+
+    <footer>
+      <div>
+        <h4>MAULI Fruits & Vegetables</h4>
+        <p>ताज़े फल और सब्जियों का विश्वसनीय लोकल स्टोर</p>
+        <p style="margin-top:6px; font-weight:700; color:#374151;">सुबह 7:00 से रात 10:00 बजे तक डिलीवरी उपलब्ध</p>
+      </div>
+      <div>
+        <p>© 2026 Mauli Store. All rights reserved.</p>
+      </div>
+    </footer>
+  </main>
+
+  <div class="float-cart" id="floatingCart">
+    <div>
+      <div style="font-size:12px; opacity:0.9;"><span id="floatCount">0</span> आइटम्स चुने गए</div>
+      <div style="font-size:18px; font-weight:800;">कुल: ₹<span id="floatTotal">0</span></div>
+    </div>
+    <button onclick="openCartModal()">ऑर्डर आगे बढ़ाएं ➔</button>
+  </div>
+
+  <div class="modal" id="cartModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>🛒 आपका कार्ट (Mauli)</h3>
+        <button class="close-btn" onclick="closeCartModal()">✕</button>
+      </div>
+
+      <div id="cartItemsList"></div>
+
+      <div class="warn" id="minOrderWarning">⚠️ होम डिलीवरी के लिए कम से कम ₹149 का ऑर्डर ज़रूरी है।</div>
+
+      <div class="total-row">
+        <span>कुल बिल राशि:</span>
+        <span style="color:#059669;">₹<span id="modalTotal">0</span></span>
+      </div>
+
+      <div class="form-group">
+        <input type="text" id="custName" placeholder="आपका पूरा नाम *" />
+        <input type="tel" id="custPhone" placeholder="मोबाइल / WhatsApp नंबर *" />
+        <textarea id="custAddress" rows="2" placeholder="पूरा पता (बिल्डिंग नाम, रूम नंबर, एरिया) *"></textarea>
+        <select id="paymentMethod">
+          <option value="Cash on Delivery">💵 Cash on Delivery (डिलीवरी पर कैश)</option>
+          <option value="UPI on Delivery">📱 UPI / QR Scan (डिलीवरी पर ऑनलाइन)</option>
+        </select>
+      </div>
+
+      <button class="submit-btn" onclick="submitOrder()">✅ ऑर्डर कन्फर्म करें</button>
+      <button class="copy-btn" onclick="copyOrderText()">📋 WhatsApp के लिए ऑर्डर लिस्ट कॉपी करें</button>
+    </div>
+  </div>
+
+  <script>
+    const defaultProducts = [
+      { id: "v1", name: "ताज़ा टमाटर (Tomato)", unit: "1 kg", price: 36, category: "Vegetables", icon: "🍅" },
+      { id: "v2", name: "प्याज़ (Onion)", unit: "1 kg", price: 42, category: "Vegetables", icon: "🧅" },
+      { id: "v3", name: "आलू (Fresh Potato)", unit: "1 kg", price: 32, category: "Vegetables", icon: "🥔" },
+      { id: "v4", name: "भिंडी (Lady Finger)", unit: "500 g", price: 28, category: "Vegetables", icon: "🫛" },
+      { id: "v5", name: "हरा धनिया और मिर्च", unit: "250 g", price: 20, category: "Vegetables", icon: "🌿" },
+      { id: "v6", name: "गाजर (Fresh Carrot)", unit: "500 g", price: 30, category: "Vegetables", icon: "🥕" },
+      { id: "f1", name: "केला (Fresh Banana)", unit: "1 Dozen", price: 60, category: "Fruits", icon: "🍌" },
+      { id: "f2", name: "कश्मीरी सेब (Apple)", unit: "1 kg", price: 160, category: "Fruits", icon: "🍎" },
+      { id: "f3", name: "ताज़ा आम (Mango)", unit: "1 kg", price: 140, category: "Fruits", icon: "🥭" },
+      { id: "f4", name: "अंगूर (Grapes)", unit: "500 g", price: 55, category: "Fruits", icon: "🍇" },
+      { id: "f5", name: "संतरा (Orange)", unit: "1 kg", price: 80, category: "Fruits", icon: "🍊" },
+      { id: "f6", name: "तरबूज (Watermelon)", unit: "1 Pc", price: 65, category: "Fruits", icon: "🍉" }
+    ];
+
+    function getProducts() {
+      const saved = localStorage.getItem("mauli_products");
+      if (saved) {
+        try { return JSON.parse(saved); } catch (e) {}
+      }
+      localStorage.setItem("mauli_products", JSON.stringify(defaultProducts));
+      return defaultProducts;
+    }
+
+    let selectedCategory = "All";
+    let cart = {};
+
+    function setCategory(cat) {
+      selectedCategory = cat;
+      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("cat-" + cat).classList.add("active");
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const q1 = (document.getElementById("searchInput")?.value || "").toLowerCase();
+      const q2 = (document.getElementById("mobileSearchInput")?.value || "").toLowerCase();
+      const query = q1 || q2;
+      const products = getProducts();
+      const grid = document.getElementById("productGrid");
+      grid.innerHTML = "";
+
+      const filtered = products.filter(p => {
+        const matchCat = selectedCategory === "All" || p.category === selectedCategory;
+        const matchText = p.name.toLowerCase().includes(query);
+        return matchCat && matchText;
+      });
+
+      filtered.forEach(p => {
+        const qty = cart[p.id]?.qty || 0;
+        const tagClass = p.category === "Fruits" ? "tag tag-fruit" : "tag tag-veg";
+        const actionHTML = qty === 0
+          ? `<button class="add-btn" onclick="updateQty('${p.id}', 1)">+ ADD</button>`
+          : `<div class="qty-box">
+               <button onclick="updateQty('${p.id}', -1)">-</button>
+               <span>${qty}</span>
+               <button onclick="updateQty('${p.id}', 1)">+</button>
+             </div>`;
+
+        grid.innerHTML += `
+          <div class="card">
+            <div>
+              <span class="${tagClass}">${p.category}</span>
+              <div class="prod-icon">${p.icon || "🥬"}</div>
+              <div class="prod-name">${p.name}</div>
+              <div class="prod-unit">${p.unit}</div>
+            </div>
+            <div class="card-footer">
+              <span class="price">₹${p.price}</span>
+              ${actionHTML}
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function updateQty(id, delta) {
+      const products = getProducts();
+      const prod = products.find(p => p.id === id);
+      if (!prod) return;
+      if (!cart[id]) cart[id] = { product: prod, qty: 0 };
+      cart[id].qty += delta;
+      if (cart[id].qty <= 0) delete cart[id];
+      renderProducts();
+      updateCartSummary();
+    }
+
+    function updateCartSummary() {
+      let count = 0, total = 0;
+      Object.values(cart).forEach(item => {
+        count += item.qty;
+        total += item.product.price * item.qty;
+      });
+
+      document.getElementById("headerCartBadge").innerText = count;
+      document.getElementById("floatCount").innerText = count;
+      document.getElementById("floatTotal").innerText = total;
+      document.getElementById("modalTotal").innerText = total;
+
+      document.getElementById("floatingCart").style.display = count > 0 ? "flex" : "none";
+      document.getElementById("minOrderWarning").style.display = (total > 0 && total < 149) ? "block" : "none";
+
+      const list = document.getElementById("cartItemsList");
+      list.innerHTML = "";
+      Object.values(cart).forEach(({ product, qty }) => {
+        list.innerHTML += `
+          <div class="cart-item">
+            <div>
+              <strong>${product.name}</strong>
+              <div style="font-size:11px; color:#6b7280;">₹${product.price} × ${qty} (${product.unit})</div>
+            </div>
+            <strong style="color:#059669;">₹${product.price * qty}</strong>
+          </div>
+        `;
+      });
+    }
+
+    function openCartModal() {
+      if (Object.keys(cart).length === 0) {
+        alert("कृपया पहले कार्ट में फल या सब्जी जोड़ें!");
+        return;
+      }
+      document.getElementById("cartModal").style.display = "flex";
+    }
+
+    function closeCartModal() {
+      document.getElementById("cartModal").style.display = "none";
+    }
+
+    function submitOrder() {
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const address = document.getElementById("custAddress").value.trim();
+      const payment = document.getElementById("paymentMethod").value;
+      const total = Number(document.getElementById("modalTotal").innerText);
+
+      if (total < 149) {
+        alert("कृपया कम से कम ₹149 का सामान चुनें।");
+        return;
+      }
+      if (!name || !phone || !address) {
+        alert("कृपया अपना नाम, मोबाइल नंबर और पूरा पता भरें।");
+        return;
+      }
+
+      const order = {
+        id: "ORD-" + Date.now(),
+        customerName: name,
+        phone: phone,
+        address: address,
+        payment: payment,
+        items: Object.values(cart).map(i => ({ name: i.product.name, qty: i.qty, price: i.product.price })),
+        total: total,
+        status: "Order Received (पैकिंग शुरू)",
+        time: new Date().toLocaleTimeString()
+      };
+
+      const orders = JSON.parse(localStorage.getItem("mauli_orders") || "[]");
+      orders.unshift(order);
+      localStorage.setItem("mauli_orders", JSON.stringify(orders));
+      localStorage.setItem("mauli_active_order_id", order.id);
+
+      cart = {};
+      updateCartSummary();
+      renderProducts();
+      closeCartModal();
+      checkActiveOrder();
+      alert("🎉 Mauli Store में आपका ऑर्डर सफल हो गया है!");
+    }
+
+    function copyOrderText() {
+      const name = document.getElementById("custName").value.trim() || "Customer";
+      const address = document.getElementById("custAddress").value.trim() || "Not provided";
+      const total = document.getElementById("modalTotal").innerText;
+      let text = `नया ऑर्डर - MAULI Fruits & Vegetables
+नाम: ${name}
+पता: ${address}
+
+सामान:
+`;
+      Object.values(cart).forEach(i => {
+        text += `• ${i.product.name} (${i.product.unit}) x ${i.qty} = ₹${i.product.price * i.qty}
+`;
+      });
+      text += `
+कुल बिल: ₹${total}`;
+      navigator.clipboard.writeText(text).then(() => {
+        alert("ऑर्डर लिस्ट कॉपी हो गई है! अब आप इसे WhatsApp पर पेस्ट करके भेज सकते हैं।");
+      });
+    }
+
+    function checkActiveOrder() {
+      const activeId = localStorage.getItem("mauli_active_order_id");
+      if (!activeId) return;
+      const orders = JSON.parse(localStorage.getItem("mauli_orders") || "[]");
+      const found = orders.find(o => o.id === activeId);
+      if (found) {
+        document.getElementById("liveOrderBanner").style.display = "flex";
+        document.getElementById("liveOrderStatus").innerText = `${found.status} (₹${found.total})`;
+      }
+    }
+
+    window.addEventListener("storage", () => {
+      renderProducts();
+      checkActiveOrder();
+    });
+
+    renderProducts();
+    checkActiveOrder();
+  </script>
+</body>
+</html>
